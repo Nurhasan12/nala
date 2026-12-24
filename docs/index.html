@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Nala — Dynamic Notch &amp; 7 Liquid Glass Widgets for macOS</title>
+  <meta name="description" content="Ultra-lightweight free native macOS Dynamic Notch with offline Vision OCR, PDF compression &amp; merge, Focus Chronograph, Prayer alerts, and 7 Obsidian Liquid Glass desktop widgets (~3.3 MB, 0.0% idle CPU).">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="nala-icon.png" alt="" width="30" height="30" class="brand-icon">
+        <span>Nala</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#notch">Live Demo</a>
+        <a href="#animations">Animations</a>
+        <a href="#widgets">7 Widgets</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+        <a href="#download" class="btn btn-primary btn-sm">Download v1.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section + Auto-Guided Live Interactive Notch Playground -->
+    <section id="top" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Free Native App · SwiftUI · macOS 14+</span>
+        </div>
+
+        <h1>
+          Your MacBook notch,<br>
+          <span class="gradient-text">finally alive.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <strong>Nala</strong> brings an expressive Dynamic Notch, instant screenshot File Shelf with offline OCR &amp; PDF compression, synced lyrics, Pomodoro/Timer/Stopwatch, and <strong>7 Liquid Glass desktop widgets</strong> into one tiny 3.3&nbsp;MB app with <strong>0.0% idle CPU</strong>.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#download" class="btn btn-primary btn-lg">
+            <span id="hero-download-label">Download Nala</span>
+            <span class="btn-meta">3.2 MB · Universal Mac</span>
+          </a>
+          <a href="https://github.com/Nurhasan12/nala/releases" class="btn btn-secondary btn-lg" id="github-repo-link" rel="noopener noreferrer">
+            <span>Releases</span>
+          </a>
+        </div>
+
+        <!-- Interactive MacBook Notch Playground with Guided Live Tour -->
+        <div id="notch" class="playground-wrap">
+          <div class="mac-bezel" aria-label="Interactive Nala Notch live demo">
+            <!-- Fake macOS Menu Bar -->
+            <div class="mac-menubar" aria-hidden="true">
+              <div class="mac-menubar-left">
+                <span class="apple-mark"></span>
+                <strong>Nala</strong>
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+              </div>
+              <div class="mac-menubar-right">
+                <span>Wi-Fi</span>
+                <span>88%</span>
+                <span id="demo-clock">22:45</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live Notch -->
+            <div class="notch-stage">
+              <div
+                class="nala-notch"
+                id="nala-notch"
+                data-state="closed"
+                tabindex="0"
+                role="region"
+                aria-label="Interactive Nala Dynamic Notch"
+              >
+                <!-- Closed Wings + Camera + Animated Face -->
+                <div class="notch-closed-bar">
+                  <div class="notch-wing wing-left" id="wing-left" aria-hidden="true"></div>
+                  <div class="notch-camera-cutout" aria-hidden="true">
+                    <span class="camera-lens"></span>
+                  </div>
+                  <div class="notch-wing wing-right" id="wing-right" aria-hidden="true"></div>
+                </div>
+                <div class="notch-smile-chin" id="notch-smile-chin" aria-hidden="true">
+                  <svg viewBox="0 0 36 14" width="28" height="11" fill="none">
+                    <path id="smile-path" d="M 4 3 Q 18 14 32 3" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="notch-banner-chin" id="notch-banner-chin" aria-hidden="true">
+                  <span class="banner-dot" id="notch-banner-dot"></span>
+                  <span id="notch-banner-text">Waktunya Sholat Maghrib</span>
+                </div>
+
+                <!-- Expanded Dynamic Island Body -->
+                <div class="notch-expanded-body" id="notch-expanded-body">
+                  <div class="notch-tabs" role="tablist" aria-label="Notch tabs">
+                    <button type="button" role="tab" id="tab-music" class="ntab is-active" data-tab="music" aria-selected="true">♪ <span>Music</span></button>
+                    <button type="button" role="tab" id="tab-shelf" class="ntab" data-tab="shelf" aria-selected="false">📥 <span>Shelf</span></button>
+                    <button type="button" role="tab" id="tab-focus" class="ntab" data-tab="focus" aria-selected="false">✦ <span>Focus</span></button>
+                    <button type="button" role="tab" id="tab-notes" class="ntab" data-tab="notes" aria-selected="false">📝 <span>Notes</span></button>
+                    <button type="button" role="tab" id="tab-copy" class="ntab" data-tab="copy" aria-selected="false">📋 <span>Copy</span></button>
+                    <div class="ntab-spacer"></div>
+                    <button type="button" class="nutil-btn" id="notch-ocr-btn" aria-label="Simulate screen OCR scan" title="Offline OCR">🔍</button>
+                    <button type="button" class="nutil-btn" id="notch-pin-btn" aria-label="Pin notch open" title="Pin open">📌</button>
+                    <button type="button" class="nutil-btn" id="notch-close-btn" aria-label="Close notch" title="Close">⌃</button>
+                  </div>
+
+                  <div class="notch-panels">
+                    <!-- Tab: Music & Lyrics -->
+                    <div class="npanel is-active" data-panel="music" role="tabpanel" aria-labelledby="tab-music">
+                      <div class="music-row">
+                        <div class="music-art" aria-hidden="true">♫</div>
+                        <div class="music-meta">
+                          <div class="music-title">Midnight Focus</div>
+                          <div class="music-artist">Lo-Fi Beats <span class="source-pill">• Spotify / YouTube</span></div>
+                        </div>
+                        <div class="music-controls">
+                          <button type="button" class="mc-btn" aria-label="Previous track">⏮</button>
+                          <button type="button" class="mc-btn mc-play" id="demo-play-btn" aria-label="Play or pause">❚❚</button>
+                          <button type="button" class="mc-btn" aria-label="Next track">⏭</button>
+                        </div>
+                      </div>
+                      <div class="lyrics-box">
+                        <div class="lyric-dim">Quiet screen in the late evening glow</div>
+                        <div class="lyric-active" id="demo-lyric-line">Building something light, fast &amp; clean</div>
+                        <div class="lyric-dim">Synced automatically via LRCLIB</div>
+                      </div>
+                    </div>
+
+                    <!-- Tab: File Shelf (Layout A: OCR, Compress Quality & Merge PDF) -->
+                    <div class="npanel" data-panel="shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
+                      <div class="shelf-toolbar">
+                        <button type="button" class="shelf-pill shelf-pill-cyan" id="demo-shelf-ocr">🔍 OCR</button>
+                        <div class="shelf-split-pill">
+                          <button type="button" class="shelf-split-main" id="demo-shelf-compress">🗜 Compress</button>
+                          <button type="button" class="shelf-split-qual" id="demo-shelf-quality" aria-label="Cycle compression quality">Med</button>
+                        </div>
+                        <button type="button" class="shelf-pill shelf-pill-indigo" id="demo-shelf-merge">📄 Merge PDF</button>
+                      </div>
+                      <div class="shelf-cards" id="demo-shelf-cards">
+                        <div class="shelf-card is-shot">
+                          <div class="shelf-thumb thumb-blue">🖼</div>
+                          <div class="shelf-name">Screenshot.png</div>
+                          <div class="shelf-size" id="demo-size-1">1.8 MB</div>
+                        </div>
+                        <div class="shelf-card">
+                          <div class="shelf-thumb thumb-amber">📄</div>
+                          <div class="shelf-name">DesignSpec.pdf</div>
+                          <div class="shelf-size" id="demo-size-2">2.4 MB</div>
+                        </div>
+                        <div class="shelf-card">
+                          <div class="shelf-thumb thumb-teal">📑</div>
+                          <div class="shelf-name">Invoice.pdf</div>
+                          <div class="shelf-size" id="demo-size-3">640 KB</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab: Focus Chronograph (Ring A: Pomodoro, Timer, Stopwatch) -->
+                    <div class="npanel" data-panel="focus" role="tabpanel" aria-labelledby="tab-focus" hidden>
+                      <div class="focus-chrono-wrap">
+                        <div class="focus-ring-col">
+                          <div class="focus-mode-pills" role="group" aria-label="Focus chronograph mode">
+                            <button type="button" class="fmode-btn is-active" data-fmode="pomodoro" aria-pressed="true">Pomodoro</button>
+                            <button type="button" class="fmode-btn" data-fmode="timer" aria-pressed="false">Timer</button>
+                            <button type="button" class="fmode-btn" data-fmode="stopwatch" aria-pressed="false">Stopwatch</button>
+                          </div>
+                          <div class="focus-ring-gauge">
+                            <svg viewBox="0 0 88 88" width="76" height="76" aria-hidden="true">
+                              <circle cx="44" cy="44" r="36" class="ring-track"/>
+                              <circle cx="44" cy="44" r="36" class="ring-prog" id="demo-ring-prog"/>
+                            </svg>
+                            <div class="ring-center">
+                              <span class="ring-time" id="demo-focus-time">25:00</span>
+                              <span class="ring-sub" id="demo-focus-sub">±5m · Break 5m</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="focus-side-col">
+                          <div class="focus-mini-card">
+                            <div class="focus-label">✓ One Thing</div>
+                            <div class="focus-task">Ship Nala v1.0.0</div>
+                          </div>
+                          <div class="focus-mini-card">
+                            <div class="focus-label">🌙 Next Prayer</div>
+                            <div class="focus-sub">Maghrib 18:08 · Jakarta</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab: Notes & To-Do Deadlines (Catatan C) -->
+                    <div class="npanel" data-panel="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+                      <div class="notes-seg-bar" role="group" aria-label="Notes view switch">
+                        <button type="button" class="nseg-btn is-active" data-nseg="todo" aria-pressed="true">To-Do Deadlines</button>
+                        <button type="button" class="nseg-btn" data-nseg="note" aria-pressed="false">Quick Note</button>
+                      </div>
+                      <div class="notes-todo-view" id="demo-todo-view">
+                        <div class="todo-spotlight">
+                          <span class="todo-badge">H-15m Alert</span>
+                          <div class="todo-title">Submit Final Report</div>
+                          <div class="todo-meta">Today · 21:30 (Manual time)</div>
+                        </div>
+                        <div class="todo-row-mini">
+                          <span>○ Review pull request</span>
+                          <span class="todo-time">16:00</span>
+                        </div>
+                      </div>
+                      <div class="notes-pad-view" id="demo-pad-view" hidden>
+                        <label for="demo-scratchpad" class="sr-only">Quick Scratchpad</label>
+                        <textarea id="demo-scratchpad" class="scratchpad-input" rows="3" placeholder="Jot down a quick note, OTP, or idea...">Auto-saved locally — press any trigger below to test Nala's reactions!</textarea>
+                      </div>
+                    </div>
+
+                    <!-- Tab: Clipboard -->
+                    <div class="npanel" data-panel="copy" role="tabpanel" aria-labelledby="tab-copy" hidden>
+                      <div class="clip-list">
+                        <div class="clip-item"><span>"Meeting notes — Q1 launch approved"</span><span class="clip-badge">OCR</span></div>
+                        <div class="clip-item"><span>#38BDF8 — Picked with Nala Eyedropper</span><span class="clip-badge">HEX</span></div>
+                        <div class="clip-item"><span>https://github.com/Nurhasan12/nala</span><span class="clip-badge">URL</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Guided Callout Caption inside Mac Screen -->
+            <div class="live-callout-bar">
+              <div class="callout-pill" id="live-callout" role="status" aria-live="polite">
+                <span class="callout-tag" id="callout-tag">LIVE TOUR</span>
+                <span class="callout-text" id="callout-text">Hover the notch above or watch Nala's signature reactions play automatically</span>
+              </div>
+              <button type="button" class="tour-toggle-btn" id="tour-toggle-btn">Pause Tour</button>
+            </div>
+          </div>
+
+          <!-- Interactive Trigger Strip -->
+          <div class="demo-triggers" aria-label="Simulate notch animations">
+            <button type="button" class="trigger-pill" data-trigger="face">😊 Blink &amp; Smile</button>
+            <button type="button" class="trigger-pill" data-trigger="happy">✨ Happy Face (^ ◡ ^)</button>
+            <button type="button" class="trigger-pill" data-trigger="screenshot">🖼 Screenshot ⌘⇧4</button>
+            <button type="button" class="trigger-pill" data-trigger="ocr">🔍 Offline OCR</button>
+            <button type="button" class="trigger-pill" data-trigger="prayer">🌙 Prayer Banner</button>
+            <button type="button" class="trigger-pill" data-trigger="copy">📋 Copy ⌘C</button>
+            <button type="button" class="trigger-pill" data-trigger="charger">⚡ Charger</button>
+            <button type="button" class="trigger-pill" data-trigger="airpods">🎧 AirPods</button>
+            <button type="button" class="trigger-pill" data-trigger="color">🎨 Pick #HEX</button>
+            <button type="button" class="trigger-pill" data-trigger="toggle">🪟 Expand Glass</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Dedicated Signature Animations Showcase Section -->
+    <section id="animations" class="section anim-showcase-section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head-left">
+            <p class="eyebrow">SIGNATURE MOTION DESIGN</p>
+            <h2>Every reaction feels alive — without wasting battery.</h2>
+            <p class="section-lead">
+              Every animation in Nala is event-driven: it wakes for 2 seconds when something happens, then drops straight back to <strong>0.0% CPU</strong>.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="showcase-motion-btn">Pause Showcase</button>
+        </div>
+
+        <div class="anim-grid" id="anim-showcase-grid">
+          <!-- Card 1: Expressive Blinking Eyes + Bottom Smile -->
+          <article class="anim-card reveal-on-scroll">
+            <div class="anim-stage stage-face" aria-hidden="true">
+              <div class="mini-bezel-top"></div>
+              <div class="mini-pill mini-pill-face">
+                <span class="mini-eye mini-eye-l"></span>
+                <span class="mini-cam"></span>
+                <span class="mini-eye mini-eye-r"></span>
+                <svg class="mini-smile" viewBox="0 0 36 14" width="26" height="10" fill="none">
+                  <path d="M 4 3 Q 18 14 32 3" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="stage-caption-chip">Left/Right Eyes · Bottom Smile</div>
+            </div>
+            <div class="anim-info">
+              <span class="anim-badge badge-indigo">Post-Close &amp; Celebration</span>
+              <h3>Playful Eyes &amp; Warm Smile</h3>
+              <p>After you close the notch, Nala occasionally peeks out on both sides of the camera, double-blinks, and smiles beneath the bezel — plus switches to happy <code>^ ◡ ^</code> eyes when you finish your daily <strong>One Thing</strong>.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Icon-Only Minimalist Micro-Toasts -->
+          <article class="anim-card reveal-on-scroll">
+            <div class="anim-stage stage-toasts" aria-hidden="true">
+              <div class="mini-bezel-top"></div>
+              <div class="mini-pill mini-pill-toast" id="card-toast-pill">
+                <span class="mini-wing-l" id="card-toast-left">📋</span>
+                <span class="mini-cam"></span>
+                <span class="mini-wing-r" id="card-toast-right">✓</span>
+              </div>
+              <div class="stage-caption-chip" id="card-toast-label">⌘C Copy · Icon-Only Pulse</div>
+            </div>
+            <div class="anim-info">
+              <span class="anim-badge badge-teal">Zero Text Clutter + Smart Banners</span>
+              <h3>Hardware Pulses &amp; Prayer Chin Alerts</h3>
+              <p>Silent wing icons for <strong>Copy (⌘C)</strong>, <strong>Screenshots</strong>, <strong>Offline OCR</strong>, <strong>Charger ⚡</strong>, <strong>AirPods 🎧</strong>, and <strong>#HEX Swatches</strong> — plus subtle chin alerts for <strong>Prayer Time</strong>, <strong>To-Do Deadlines</strong>, and <strong>App Updates</strong>.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Instant Screenshot Flying Into File Shelf -->
+          <article class="anim-card reveal-on-scroll">
+            <div class="anim-stage stage-shot" aria-hidden="true">
+              <div class="mini-bezel-top"></div>
+              <div class="mini-pill mini-pill-shelf">
+                <span class="shelf-slot">📥 Shelf · OCR · PDF</span>
+                <span class="shelf-dot-ok">✓</span>
+              </div>
+              <div class="flying-shot">
+                <span>🖼</span>
+                <small>⌘⇧4</small>
+              </div>
+              <div class="stage-caption-chip">0.1s Capture · OCR · Compress · Merge</div>
+            </div>
+            <div class="anim-info">
+              <span class="anim-badge badge-blue">Offline Vision &amp; PDFKit</span>
+              <h3>Snap → File Shelf, OCR &amp; PDF Studio</h3>
+              <p>Screenshots fly straight into the notch in ~0.1s with file sizes — ready for <strong>1-click Offline OCR</strong>, <strong>Image &amp; Vector-Preserving PDF Compression</strong> (Low/Med/High), <strong>Merge to 1 PDF</strong>, or dissolve-to-Trash.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Obsidian Liquid Glass Morph & Low Power Awareness -->
+          <article class="anim-card reveal-on-scroll">
+            <div class="anim-stage stage-glass" aria-hidden="true">
+              <div class="glass-aura"></div>
+              <div class="mini-glass-island">
+                <div class="mini-glass-tabs">
+                  <span class="g-pill g-active">♪ Music</span>
+                  <span class="g-pill">📥</span>
+                  <span class="g-pill">✦</span>
+                  <span class="g-pill">🔍</span>
+                </div>
+                <div class="mini-glass-wave">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="stage-caption-chip">Obsidian Liquid Glass · Low Power Smart</div>
+            </div>
+            <div class="anim-info">
+              <span class="anim-badge badge-pink">Apple Silicon Native</span>
+              <h3>Obsidian Liquid Glass &amp; Battery Smart</h3>
+              <p>Silky spring morph with frosted dark glass, fullscreen auto-hide, exact-timestamp lyric wakeups, and automatic <strong>Low Power Mode</strong> throttling so your Mac stays cool all day.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured Performance Strip -->
+    <section id="efficiency" class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val">3.3 MB</div>
+            <div class="metric-desc">Apple Silicon app (3.2 MB Universal .dmg) — 60× smaller than Electron</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val">0.0%</div>
+            <div class="metric-desc">Idle CPU &amp; 0.0 Power Impact — event-driven with zero idle polling</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val">&lt; 0.5%</div>
+            <div class="metric-desc">Estimated battery usage across an 8-hour workday + Low Power smart mode</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val">100%</div>
+            <div class="metric-desc">Native SwiftUI, AppKit, Vision, PDFKit &amp; WidgetKit · Privacy-First Offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Native Desktop Widgets Bento Grid -->
+    <section id="widgets" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">WIDGETKIT · OBSIDIAN LIQUID GLASS</p>
+          <h2>7 Liquid Glass Widgets &amp; Offline Utilities.</h2>
+          <p class="section-lead">
+            Redesigned with specular Obsidian Liquid Glass surfaces, crisp hairline highlights, and smart timelines that sleep until the exact moment an update matters.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-teal" aria-hidden="true">🌙</span>
+              <span class="bento-tag">100% Offline</span>
+            </div>
+            <h3>Prayer Times (Kemenag RI &amp; Global)</h3>
+            <p>Astronomical solar calculation right on your Mac — zero API polling, Hijri date support, 30+ Indonesian &amp; global cities, plus a gentle <em>"Waktunya Sholat …"</em> banner right beneath the notch.</p>
+            <div class="mini-prayer-bar" aria-hidden="true">
+              <span>Subuh <b>04:13</b></span>
+              <span>Dzuhur <b>11:53</b></span>
+              <span>Ashar <b>15:20</b></span>
+              <span class="is-next">Maghrib <b>18:08</b></span>
+              <span>Isya <b>19:24</b></span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-indigo" aria-hidden="true">⏳</span>
+              <span class="bento-tag">Ring Chronograph</span>
+            </div>
+            <h3>Pomodoro, Timer &amp; Stopwatch</h3>
+            <p>Precision ring gauge with ±5m Focus/Break presets, quick countdown timer, stopwatch with laps, and a 0%-polling interactive desktop widget.</p>
+          </article>
+
+          <article class="bento-card reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-blue" aria-hidden="true">✓</span>
+              <span class="bento-tag">Deadlines + Heatmap</span>
+            </div>
+            <h3>To-Do Deadlines, One Thing &amp; Habits</h3>
+            <p>Pin your daily One Thing, set manual deadline hours with automatic H-15m notch alerts, and log habits on a 14–28 day heatmap.</p>
+          </article>
+
+          <article class="bento-card reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-blue" aria-hidden="true">●</span>
+              <span class="bento-tag">Liquid Glass · 1×/day</span>
+            </div>
+            <h3>Countdown &amp; Year Dot-Matrix</h3>
+            <p>Track key milestones inside Obsidian Liquid Glass alongside a minimalist 52-week dot-matrix visualization of the year.</p>
+          </article>
+
+          <article class="bento-card reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-green" aria-hidden="true">🔋</span>
+              <span class="bento-tag">Ring Gauges</span>
+            </div>
+            <h3>Battery, Disk, RAM &amp; Uptime</h3>
+            <p>Liquid Glass circular gauges updated periodically with a one-tap interactive refresh button whenever you want live stats.</p>
+          </article>
+
+          <article class="bento-card reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-orange" aria-hidden="true">“”</span>
+              <span class="bento-tag">Customizable</span>
+            </div>
+            <h3>Daily Quotes &amp; Mini Calendar</h3>
+            <p>Curated &amp; custom quotes with one-click shuffle, plus a crisp Gregorian &amp; Hijri monthly calendar with countdown markers.</p>
+          </article>
+
+          <article class="bento-card bento-wide reveal-on-scroll">
+            <div class="bento-top">
+              <span class="bento-icon tint-pink" aria-hidden="true">🔍</span>
+              <span class="bento-tag">100% Native · Offline</span>
+            </div>
+            <h3>Offline Vision OCR, PDF Compress &amp; Merge, Mirror, #HEX &amp; Auto-Updates</h3>
+            <p>Extract text from any screen area or image via Apple <code>Vision</code>, compress images &amp; PDFs across 3 quality presets while keeping vector text sharp, merge files into 1 PDF, check Quick Mirror before calls, pick <code>#HEX</code> colors, and get notified automatically when a new GitHub release drops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Install Section -->
+    <section id="download" class="section download-section">
+      <div class="container">
+        <div class="download-card reveal-on-scroll">
+          <div class="download-main">
+            <img src="nala-icon.png" alt="Nala app icon" width="76" height="76" class="download-icon">
+            <div>
+              <p class="eyebrow">FREE FOR MACOS · APPLE SILICON &amp; INTEL</p>
+              <h2>Download Nala for macOS</h2>
+              <p class="download-meta" id="download-meta-line">Latest Release · Universal Binary (Apple Silicon M1–M4 &amp; Intel) · macOS 14.0 Sonoma or newer</p>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <a
+              href="https://github.com/Nurhasan12/nala/releases/latest/download/Nala-macOS.dmg"
+              class="btn btn-primary btn-lg"
+              id="dmg-download-link"
+              rel="noopener noreferrer"
+            >
+              <span>Download Nala-macOS.dmg</span>
+            </a>
+            <a href="https://github.com/Nurhasan12/nala/releases" class="btn btn-secondary btn-lg" id="all-releases-link" rel="noopener noreferrer">
+              <span>All Releases &amp; Checksums</span>
+            </a>
+          </div>
+
+          <div class="quick-install-box">
+            <div class="quick-install-head">
+              <span class="quick-install-badge">Fastest · Auto Gatekeeper Fix</span>
+              <p>Open <strong>Terminal</strong> (<code>⌘ Space</code> → type <code>Terminal</code>), paste once &amp; press Enter — downloads latest Nala, installs to Applications, registers widgets, and launches automatically:</p>
+            </div>
+            <div class="code-box">
+              <pre tabindex="0"><code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Nurhasan12/nala/main/scripts/install.sh | bash</code></pre>
+              <span class="copy">
+                <button
+                  type="button"
+                  class="copy-button"
+                  command="--copy"
+                  commandfor="install-cmd"
+                  aria-label="Copy 1-line Terminal install command"
+                >
+                  <span class="copy-icon-idle" aria-hidden="true">Copy</span>
+                  <span class="copy-icon-done" aria-hidden="true">Copied</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="install-steps">
+            <p class="install-steps-label">Or install manually from <code>.dmg</code></p>
+            <div class="install-step">
+              <span class="step-num">1</span>
+              <p>Open <code>Nala-macOS.dmg</code> and drag <strong>Nala.app</strong> into your <strong>Applications</strong> folder.</p>
+            </div>
+            <div class="install-step">
+              <span class="step-num">2</span>
+              <div class="step-code-wrap">
+                <p>Because Nala is distributed free without paid Apple notarization, run this once in Terminal if macOS warns on first launch:</p>
+                <div class="code-box">
+                  <pre tabindex="0"><code id="gatekeeper-cmd">xattr -cr /Applications/Nala.app</code></pre>
+                  <span class="copy">
+                    <button
+                      type="button"
+                      class="copy-button"
+                      command="--copy"
+                      commandfor="gatekeeper-cmd"
+                      aria-label="Copy Gatekeeper Terminal command"
+                    >
+                      <span class="copy-icon-idle" aria-hidden="true">Copy</span>
+                      <span class="copy-icon-done" aria-hidden="true">Copied</span>
+                    </button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="install-step">
+              <span class="step-num">3</span>
+              <p>Launch <strong>Nala</strong> — enjoy the welcome intro, hover your top notch, and right-click Desktop → <em>Edit Widgets...</em> → search <strong>Nala</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="nala-icon.png" alt="" width="22" height="22">
+        <span>Nala — Built natively for macOS</span>
+      </div>
+      <div class="footer-links">
+        <a href="#notch">Live Demo</a>
+        <a href="#animations">Animations</a>
+        <a href="#widgets">Widgets</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/Nurhasan12/nala/releases" id="footer-github-link" rel="noopener noreferrer">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

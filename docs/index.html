@@ -10,13 +10,13 @@
         localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
   </script>
-  <title>Nala — Dynamic Notch &amp; 7 Liquid Glass Widgets for macOS</title>
-  <meta name="description" content="Ultra-lightweight free native macOS Dynamic Notch with offline Vision OCR, PDF compression &amp; merge, Focus Chronograph, Prayer alerts, and 7 Obsidian Liquid Glass desktop widgets (~3.3 MB, 0.0% idle CPU).">
+  <title>Nala — Dynamic Island &amp; 7 Liquid Glass Widgets for macOS</title>
+  <meta name="description" content="Free native macOS Dynamic Island with Spotify, Apple Music &amp; YouTube browser synced lyrics, offline File Shelf tools (AirDrop, Remove Background, JPG/PNG, Compress, OCR), Focus Chronograph, and 7 Obsidian Liquid Glass desktop widgets.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- Header -->
   <header class="site-header">
@@ -27,48 +27,53 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#notch">Live Demo</a>
-        <a href="#animations">Animations</a>
-        <a href="#widgets">7 Widgets</a>
-        <a href="#download">Download</a>
+        <a href="#notch" data-i18n="nav.demo">Live Demo</a>
+        <a href="#animations" data-i18n="nav.highlights">Highlights</a>
+        <a href="#widgets" data-i18n="nav.widgets">7 Widgets</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" data-i18n-aria="aria.theme">
           <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
           <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
         </button>
-        <a href="#download" class="btn btn-primary btn-sm">Download v1.0.0</a>
+        <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav.cta">Download v1.2.0</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero Section + Auto-Guided Live Interactive Notch Playground -->
+    <!-- Hero Section + Live Interactive Notch Playground -->
     <section id="top" class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-badge">
           <span class="dot" aria-hidden="true"></span>
-          <span>Free Native App · SwiftUI · macOS 14+</span>
+          <span data-i18n="hero.badge">New in v1.2.0 · Free Native App · macOS 14+ · EN &amp; ID</span>
         </div>
 
         <h1>
-          Your MacBook notch,<br>
-          <span class="gradient-text">finally alive.</span>
+          <span data-i18n="hero.title1">Your MacBook notch,</span><br>
+          <span class="gradient-text" data-i18n="hero.title2">finally alive.</span>
         </h1>
 
-        <p class="hero-subtitle">
-          <strong>Nala</strong> brings an expressive Dynamic Notch, instant screenshot File Shelf with offline OCR &amp; PDF compression, synced lyrics, Pomodoro/Timer/Stopwatch, and <strong>7 Liquid Glass desktop widgets</strong> into one tiny 3.3&nbsp;MB app with <strong>0.0% idle CPU</strong>.
+        <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+          <strong>Nala</strong> brings an expressive Dynamic Island, Spotify, Apple Music &amp; <strong>YouTube browser synced lyrics</strong>, an offline <strong>File Shelf</strong> (AirDrop, Remove Background, JPG/PNG, Compress, OCR &amp; PDF), Focus Chronograph, and <strong>7 Liquid Glass desktop widgets</strong> — built native to stay light on memory, quiet at idle, and gentle on battery.
         </p>
 
         <div class="hero-cta">
           <a href="#download" class="btn btn-primary btn-lg">
-            <span id="hero-download-label">Download Nala</span>
-            <span class="btn-meta">3.2 MB · Universal Mac</span>
+            <span id="hero-download-label" data-i18n="hero.download">Download Nala v1.2.0</span>
+            <span class="btn-meta" data-i18n="hero.meta">Free · Universal Mac</span>
           </a>
           <a href="https://github.com/Nurhasan12/nala/releases" class="btn btn-secondary btn-lg" id="github-repo-link" rel="noopener noreferrer">
-            <span>Releases</span>
+            <span data-i18n="hero.releases">Release Notes</span>
           </a>
         </div>
 
@@ -101,7 +106,7 @@
                 role="region"
                 aria-label="Interactive Nala Dynamic Notch"
               >
-                <!-- Closed Wings + Camera + Animated Face -->
+                <!-- Closed Wings + Camera + Animated Face / Compact Lyrics / Banners -->
                 <div class="notch-closed-bar">
                   <div class="notch-wing wing-left" id="wing-left" aria-hidden="true"></div>
                   <div class="notch-camera-cutout" aria-hidden="true">
@@ -116,31 +121,75 @@
                 </div>
                 <div class="notch-banner-chin" id="notch-banner-chin" aria-hidden="true">
                   <span class="banner-dot" id="notch-banner-dot"></span>
-                  <span id="notch-banner-text">Waktunya Sholat Maghrib</span>
+                  <span id="notch-banner-text">Time for Maghrib Prayer</span>
                 </div>
 
                 <!-- Expanded Dynamic Island Body -->
                 <div class="notch-expanded-body" id="notch-expanded-body">
                   <div class="notch-tabs" role="tablist" aria-label="Notch tabs">
-                    <button type="button" role="tab" id="tab-music" class="ntab is-active" data-tab="music" aria-selected="true">♪ <span>Music</span></button>
-                    <button type="button" role="tab" id="tab-shelf" class="ntab" data-tab="shelf" aria-selected="false">📥 <span>Shelf</span></button>
-                    <button type="button" role="tab" id="tab-focus" class="ntab" data-tab="focus" aria-selected="false">✦ <span>Focus</span></button>
-                    <button type="button" role="tab" id="tab-notes" class="ntab" data-tab="notes" aria-selected="false">📝 <span>Notes</span></button>
-                    <button type="button" role="tab" id="tab-copy" class="ntab" data-tab="copy" aria-selected="false">📋 <span>Copy</span></button>
+                    <button type="button" role="tab" id="tab-music" class="ntab is-active" data-tab="music" aria-selected="true">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5a1.8 1.8 0 1 1-1.8-1.8c.4 0 .75.12 1.05.33V4.4L12.5 3v7.5a1.8 1.8 0 1 1-1.8-1.8c.4 0 .75.12 1.05.33V5.4L6.75 6.5v6Z" fill="currentColor"/></svg>
+                      <span data-i18n="demo.tab.music">Music</span>
+                    </button>
+                    <button type="button" role="tab" id="tab-shelf" class="ntab" data-tab="shelf" aria-selected="false">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5h3.2l1 1.6h2.6l1-1.6h3.2v3a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 12.5v-3Zm5.5-7a.75.75 0 0 1 .75.75v3.94l1.22-1.22a.75.75 0 1 1 1.06 1.06l-2.5 2.5a.75.75 0 0 1-1.06 0l-2.5-2.5a.75.75 0 1 1 1.06-1.06l1.22 1.22V3.25A.75.75 0 0 1 8 2.5Z" fill="currentColor"/></svg>
+                      <span data-i18n="demo.tab.shelf">Shelf</span>
+                    </button>
+                    <button type="button" role="tab" id="tab-focus" class="ntab" data-tab="focus" aria-selected="false">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25a5.75 5.75 0 1 0 0 11.5 5.75 5.75 0 0 0 0-11.5ZM8 4.5a.75.75 0 0 1 .75.75v2.44l1.78 1.04a.75.75 0 1 1-.76 1.3l-2.15-1.25A.75.75 0 0 1 7.25 8.1V5.25A.75.75 0 0 1 8 4.5Z" fill="currentColor"/></svg>
+                      <span data-i18n="demo.tab.focus">Focus</span>
+                    </button>
+                    <button type="button" role="tab" id="tab-notes" class="ntab" data-tab="notes" aria-selected="false">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8A1.5 1.5 0 0 1 13.5 4v8A1.5 1.5 0 0 1 12 13.5H4A1.5 1.5 0 0 1 2.5 12V4A1.5 1.5 0 0 1 4 2.5Zm1.25 3a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Zm0 3a.75.75 0 0 0 0 1.5h3.75a.75.75 0 0 0 0-1.5H5.25Z" fill="currentColor"/></svg>
+                      <span data-i18n="demo.tab.notes">Notes</span>
+                    </button>
+                    <button type="button" role="tab" id="tab-copy" class="ntab" data-tab="copy" aria-selected="false">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5h5a1 1 0 0 1 1 1V4h.75A1.25 1.25 0 0 1 13.5 5.25v7.5A1.25 1.25 0 0 1 12.25 14h-8.5A1.25 1.25 0 0 1 2.5 12.75v-7.5A1.25 1.25 0 0 1 3.75 4h.75v-.5a1 1 0 0 1 1-1Zm.5 1.5v1h4V4H6Z" fill="currentColor"/></svg>
+                      <span data-i18n="demo.tab.copy">Copy</span>
+                    </button>
                     <div class="ntab-spacer"></div>
-                    <button type="button" class="nutil-btn" id="notch-ocr-btn" aria-label="Simulate screen OCR scan" title="Offline OCR">🔍</button>
-                    <button type="button" class="nutil-btn" id="notch-pin-btn" aria-label="Pin notch open" title="Pin open">📌</button>
-                    <button type="button" class="nutil-btn" id="notch-close-btn" aria-label="Close notch" title="Close">⌃</button>
+                    <button type="button" class="nutil-btn" id="notch-ocr-btn" aria-label="Simulate screen OCR scan" title="Scan Screen Text (OCR)" data-i18n-title="demo.util.ocr" data-i18n-aria="demo.util.ocr">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5V4A1.5 1.5 0 0 1 4 2.5h1.5v1.3H4a.2.2 0 0 0-.2.2v1.5H2.5Zm9.7 0V4a.2.2 0 0 0-.2-.2h-1.5V2.5H12A1.5 1.5 0 0 1 13.5 4v1.5h-1.3ZM2.5 10.5h1.3V12c0 .11.09.2.2.2h1.5v1.3H4A1.5 1.5 0 0 1 2.5 12v-1.5Zm9.7 0h1.3V12a1.5 1.5 0 0 1-1.5 1.5h-1.5v-1.3H12a.2.2 0 0 0 .2-.2v-1.5ZM5.25 7.25h5.5v1.5h-5.5v-1.5Z" fill="currentColor"/></svg>
+                    </button>
+                    <button type="button" class="nutil-btn" id="notch-mirror-btn" aria-label="Toggle Quick Camera Mirror" aria-pressed="false" title="Quick Camera Mirror (Stays Open)" data-i18n-title="demo.util.mirror" data-i18n-aria="demo.util.mirror">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 3.5h5.2l.8 1.25h1.35A1.25 1.25 0 0 1 14 6v5.75A1.25 1.25 0 0 1 12.75 13h-9.5A1.25 1.25 0 0 1 2 11.75V6a1.25 1.25 0 0 1 1.25-1.25H4.6l.8-1.25ZM8 11.2a2.45 2.45 0 1 0 0-4.9 2.45 2.45 0 0 0 0 4.9Z" fill="currentColor"/></svg>
+                    </button>
+                    <button type="button" class="nutil-btn" id="notch-pin-btn" aria-label="Pin notch open" aria-pressed="false" title="Pin open" data-i18n-title="demo.util.pin" data-i18n-aria="demo.util.pin">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.8 2.4 13.6 6.2l-1 1-1.3-.3-2 2 .3 2-1 1-2.4-2.4-2.8 2.8-.9-.9 2.8-2.8L2.9 6.2l1-1 2 .3 2-2-.3-1.3 1-1Z" fill="currentColor"/></svg>
+                    </button>
+                    <button type="button" class="nutil-btn" id="notch-close-btn" aria-label="Close notch" title="Close" data-i18n-title="demo.util.close" data-i18n-aria="demo.util.close">
+                      <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 10.2a.75.75 0 0 1 0-1.06l3.27-3.27a.75.75 0 0 1 1.06 0l3.27 3.27a.75.75 0 1 1-1.06 1.06L8 7.46 5.26 10.2a.75.75 0 0 1-1.06 0Z" fill="currentColor"/></svg>
+                    </button>
                   </div>
 
-                  <div class="notch-panels">
-                    <!-- Tab: Music & Lyrics -->
+                  <!-- Mirror Mode Overlay inside Demo (Stays Open Until Turned Off) -->
+                  <div class="mirror-overlay-demo" id="demo-mirror-overlay" hidden>
+                    <div class="mirror-preview-surface" aria-hidden="true">
+                      <div class="mirror-silhouette"></div>
+                      <div class="mirror-lens-glow"></div>
+                    </div>
+                    <div class="mirror-status-bar">
+                      <span class="mirror-live-pill">
+                        <span class="mirror-live-dot" aria-hidden="true"></span>
+                        <span data-i18n="demo.mirror.badge">Mirror Active · Stays Open</span>
+                      </span>
+                      <button type="button" class="mirror-off-btn" id="demo-mirror-off" data-i18n="demo.mirror.off">Turn Off</button>
+                    </div>
+                  </div>
+
+                  <div class="notch-panels" id="notch-panels">
+                    <!-- Tab: Music & Synced Lyrics (Spotify, Apple Music & YouTube Browser) -->
                     <div class="npanel is-active" data-panel="music" role="tabpanel" aria-labelledby="tab-music">
                       <div class="music-row">
-                        <div class="music-art" aria-hidden="true">♫</div>
+                        <div class="music-art" id="demo-music-art" aria-hidden="true">
+                          <span class="demo-eq-bars" id="demo-eq-bars"><i></i><i></i><i></i></span>
+                        </div>
                         <div class="music-meta">
-                          <div class="music-title">Midnight Focus</div>
-                          <div class="music-artist">Lo-Fi Beats <span class="source-pill">• Spotify / YouTube</span></div>
+                          <div class="music-title" id="demo-music-title">Midnight Focus</div>
+                          <div class="music-artist">
+                            <span id="demo-music-artist">Lo-Fi Beats</span>
+                            <button type="button" class="source-switch-pill" id="demo-source-btn" title="Switch source: Spotify / YouTube Browser">• Spotify</button>
+                          </div>
                         </div>
                         <div class="music-controls">
                           <button type="button" class="mc-btn" aria-label="Previous track">⏮</button>
@@ -149,42 +198,75 @@
                         </div>
                       </div>
                       <div class="lyrics-box">
-                        <div class="lyric-dim">Quiet screen in the late evening glow</div>
+                        <div class="lyric-dim" id="demo-lyric-prev">Quiet screen in the late evening glow</div>
                         <div class="lyric-active" id="demo-lyric-line">Building something light, fast &amp; clean</div>
-                        <div class="lyric-dim">Synced automatically via LRCLIB</div>
+                        <div class="lyric-dim" id="demo-lyric-next">Synced live across Spotify, Apple Music &amp; YouTube</div>
                       </div>
                     </div>
 
-                    <!-- Tab: File Shelf (Layout A: OCR, Compress Quality & Merge PDF) -->
+                    <!-- Tab: File Shelf (v1.2.0 Style 2 Icon-Only Toolbar + Mini Popovers) -->
                     <div class="npanel" data-panel="shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
-                      <div class="shelf-toolbar">
-                        <button type="button" class="shelf-pill shelf-pill-cyan" id="demo-shelf-ocr">🔍 OCR</button>
-                        <div class="shelf-split-pill">
-                          <button type="button" class="shelf-split-main" id="demo-shelf-compress">🗜 Compress</button>
-                          <button type="button" class="shelf-split-qual" id="demo-shelf-quality" aria-label="Cycle compression quality">Med</button>
+                      <div class="shelf-head-row">
+                        <span class="shelf-sel-count" id="demo-shelf-status" data-i18n="demo.shelf.selected">2 selected</span>
+                        <div class="shelf-icon-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="File Shelf actions" data-i18n-aria="demo.shelf.toolbar">
+                          <div class="shelf-tool-group" role="group" aria-label="Image and PDF tools">
+                            <button type="button" class="shelf-tool-btn" id="demo-shelf-ocr" aria-label="Extract Text (OCR)" title="Extract Text (OCR)" data-i18n-aria="demo.tool.ocr" data-i18n-title="demo.tool.ocr">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5V4A1.5 1.5 0 0 1 4 2.5h1.5v1.3H4a.2.2 0 0 0-.2.2v1.5H2.5Zm9.7 0V4a.2.2 0 0 0-.2-.2h-1.5V2.5H12A1.5 1.5 0 0 1 13.5 4v1.5h-1.3ZM2.5 10.5h1.3V12c0 .11.09.2.2.2h1.5v1.3H4A1.5 1.5 0 0 1 2.5 12v-1.5Zm9.7 0h1.3V12a1.5 1.5 0 0 1-1.5 1.5h-1.5v-1.3H12a.2.2 0 0 0 .2-.2v-1.5ZM5.25 7.25h5.5v1.5h-5.5v-1.5Z" fill="currentColor"/></svg>
+                            </button>
+                            <button type="button" class="shelf-tool-btn" id="demo-shelf-rmbg" aria-label="Remove Background (PNG)" title="Remove Background (PNG)" data-i18n-aria="demo.tool.rmbg" data-i18n-title="demo.tool.rmbg">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.2a2.1 2.1 0 1 0 1.4 3.66l1.05 1.14-1.05 1.14a2.1 2.1 0 1 0 .95.88L8.6 8.95l4.2 3.35.85-.95-3.95-3.35 3.95-3.35-.85-.95-4.2 3.35-1.05-1.07a2.1 2.1 0 0 0-2.35-2.78Zm-.7 2.1a.9.9 0 1 1 1.8 0 .9.9 0 0 1-1.8 0Zm0 5.4a.9.9 0 1 1 1.8 0 .9.9 0 0 1-1.8 0Z" fill="currentColor"/></svg>
+                            </button>
+                            <button type="button" class="shelf-tool-btn" id="demo-shelf-convert" aria-label="Convert JPG / PNG" aria-expanded="false" title="Convert JPG / PNG" data-i18n-aria="demo.tool.convert" data-i18n-title="demo.tool.convert">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 0 1 8.2-3.38V3.2h1.3v3.7H9V5.6h1.54A3.5 3.5 0 1 0 11.4 9.5l1.22.45A4.8 4.8 0 0 1 3.2 8Z" fill="currentColor"/></svg>
+                            </button>
+                            <button type="button" class="shelf-tool-btn" id="demo-shelf-compress" aria-label="Compress File" aria-expanded="false" title="Compress File" data-i18n-aria="demo.tool.compress" data-i18n-title="demo.tool.compress">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 6.8 6.8H4.3V8h4.5V3.5H7.6v2.5L4 2.4l-.8.8Zm9.6 9.6-3.6-3.6h2.5V8H7.2v4.5h1.2V10l3.6 3.6.8-.8Z" fill="currentColor"/></svg>
+                            </button>
+                            <button type="button" class="shelf-tool-btn" id="demo-shelf-merge" aria-label="Merge to PDF" title="Merge to PDF" data-i18n-aria="demo.tool.pdf" data-i18n-title="demo.tool.pdf">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.25h5.25L12.75 5.75v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1Zm4.75 1.3v2.7h2.7l-2.7-2.7ZM5.25 8.5h5.5v1.2h-5.5V8.5Zm0 2.4h3.8v1.2h-3.8v-1.2Z" fill="currentColor"/></svg>
+                            </button>
+                          </div>
+                          <span class="shelf-tool-sep" role="separator" aria-orientation="vertical"></span>
+                          <div class="shelf-tool-group" role="group" aria-label="Share actions">
+                            <button type="button" class="shelf-tool-btn is-accent" id="demo-shelf-share" aria-label="Share / AirDrop" title="Share / AirDrop" data-i18n-aria="demo.tool.share" data-i18n-title="demo.tool.share">
+                              <svg class="notch-svg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 4.8 5.4l.9.9 1.65-1.65v5.6h1.3v-5.6L10.3 6.3l.9-.9L8 2.2ZM3.5 9.5v3a1.25 1.25 0 0 0 1.25 1.25h6.5a1.25 1.25 0 0 0 1.25-1.25v-3h-1.3v2.95H4.8V9.5H3.5Z" fill="currentColor"/></svg>
+                            </button>
+                          </div>
                         </div>
-                        <button type="button" class="shelf-pill shelf-pill-indigo" id="demo-shelf-merge">📄 Merge PDF</button>
                       </div>
+
+                      <!-- Inline Dark-Glass Mini Popover (Convert JPG/PNG or Compress Presets) -->
+                      <div class="shelf-mini-popover" id="demo-shelf-popover" hidden></div>
+
                       <div class="shelf-cards" id="demo-shelf-cards">
-                        <div class="shelf-card is-shot">
-                          <div class="shelf-thumb thumb-blue">🖼</div>
-                          <div class="shelf-name">Screenshot.png</div>
-                          <div class="shelf-size" id="demo-size-1">1.8 MB</div>
-                        </div>
-                        <div class="shelf-card">
-                          <div class="shelf-thumb thumb-amber">📄</div>
-                          <div class="shelf-name">DesignSpec.pdf</div>
-                          <div class="shelf-size" id="demo-size-2">2.4 MB</div>
-                        </div>
-                        <div class="shelf-card">
-                          <div class="shelf-thumb thumb-teal">📑</div>
-                          <div class="shelf-name">Invoice.pdf</div>
-                          <div class="shelf-size" id="demo-size-3">640 KB</div>
-                        </div>
+                        <button type="button" class="shelf-card is-selected" data-card="0" aria-pressed="true">
+                          <span class="shelf-check-dot" aria-hidden="true">✓</span>
+                          <span class="shelf-thumb thumb-blue" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="8.2" r="1.4" fill="currentColor"/><path d="M4.5 14l3.5-3.5 2.4 2.4 2.1-2.1L15.5 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          </span>
+                          <span class="shelf-name" id="demo-name-1">Screenshot.png</span>
+                          <span class="shelf-size" id="demo-size-1">1.8 MB</span>
+                        </button>
+                        <button type="button" class="shelf-card is-selected" data-card="1" aria-pressed="true">
+                          <span class="shelf-check-dot" aria-hidden="true">✓</span>
+                          <span class="shelf-thumb thumb-amber" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="18" height="18"><path d="M5.5 3h6l3.5 3.5V16a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3v4h4M7.5 11h5M7.5 13.8h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                          </span>
+                          <span class="shelf-name" id="demo-name-2">DesignSpec.pdf</span>
+                          <span class="shelf-size" id="demo-size-2">2.4 MB</span>
+                        </button>
+                        <button type="button" class="shelf-card" data-card="2" aria-pressed="false">
+                          <span class="shelf-check-dot" aria-hidden="true">✓</span>
+                          <span class="shelf-thumb thumb-teal" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="18" height="18"><path d="M5.5 3h6l3.5 3.5V16a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3v4h4M7.5 11h5M7.5 13.8h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                          </span>
+                          <span class="shelf-name" id="demo-name-3">Invoice.pdf</span>
+                          <span class="shelf-size" id="demo-size-3">640 KB</span>
+                        </button>
                       </div>
                     </div>
 
-                    <!-- Tab: Focus Chronograph (Ring A: Pomodoro, Timer, Stopwatch) -->
+                    <!-- Tab: Focus Chronograph (Pomodoro, Timer, Stopwatch) -->
                     <div class="npanel" data-panel="focus" role="tabpanel" aria-labelledby="tab-focus" hidden>
                       <div class="focus-chrono-wrap">
                         <div class="focus-ring-col">
@@ -206,45 +288,45 @@
                         </div>
                         <div class="focus-side-col">
                           <div class="focus-mini-card">
-                            <div class="focus-label">✓ One Thing</div>
-                            <div class="focus-task">Ship Nala v1.0.0</div>
+                            <div class="focus-label" data-i18n="demo.focus.oneThing">✓ One Thing</div>
+                            <div class="focus-task" data-i18n="demo.focus.task">Ship Nala v1.2.0</div>
                           </div>
                           <div class="focus-mini-card">
-                            <div class="focus-label">🌙 Next Prayer</div>
+                            <div class="focus-label" data-i18n="demo.focus.nextPrayer">🌙 Next Prayer</div>
                             <div class="focus-sub">Maghrib 18:08 · Jakarta</div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <!-- Tab: Notes & To-Do Deadlines (Catatan C) -->
+                    <!-- Tab: Notes & To-Do Deadlines -->
                     <div class="npanel" data-panel="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
                       <div class="notes-seg-bar" role="group" aria-label="Notes view switch">
-                        <button type="button" class="nseg-btn is-active" data-nseg="todo" aria-pressed="true">To-Do Deadlines</button>
-                        <button type="button" class="nseg-btn" data-nseg="note" aria-pressed="false">Quick Note</button>
+                        <button type="button" class="nseg-btn is-active" data-nseg="todo" aria-pressed="true" data-i18n="demo.notes.todo">To-Do Deadlines</button>
+                        <button type="button" class="nseg-btn" data-nseg="note" aria-pressed="false" data-i18n="demo.notes.pad">Quick Note</button>
                       </div>
                       <div class="notes-todo-view" id="demo-todo-view">
                         <div class="todo-spotlight">
-                          <span class="todo-badge">H-15m Alert</span>
-                          <div class="todo-title">Submit Final Report</div>
-                          <div class="todo-meta">Today · 21:30 (Manual time)</div>
+                          <span class="todo-badge" data-i18n="demo.notes.alert">H-15m Alert</span>
+                          <div class="todo-title" data-i18n="demo.notes.task1">Submit Final Report</div>
+                          <div class="todo-meta" data-i18n="demo.notes.meta1">Today · 21:30</div>
                         </div>
                         <div class="todo-row-mini">
-                          <span>○ Review pull request</span>
+                          <span data-i18n="demo.notes.task2">○ Review release checklist</span>
                           <span class="todo-time">16:00</span>
                         </div>
                       </div>
                       <div class="notes-pad-view" id="demo-pad-view" hidden>
                         <label for="demo-scratchpad" class="sr-only">Quick Scratchpad</label>
-                        <textarea id="demo-scratchpad" class="scratchpad-input" rows="3" placeholder="Jot down a quick note, OTP, or idea...">Auto-saved locally — press any trigger below to test Nala's reactions!</textarea>
+                        <textarea id="demo-scratchpad" class="scratchpad-input" rows="3" placeholder="Jot down a quick note or idea..." data-i18n-placeholder="demo.notes.placeholder">Auto-saved locally — try the triggers below to preview Nala's reactions!</textarea>
                       </div>
                     </div>
 
                     <!-- Tab: Clipboard -->
                     <div class="npanel" data-panel="copy" role="tabpanel" aria-labelledby="tab-copy" hidden>
                       <div class="clip-list">
-                        <div class="clip-item"><span>"Meeting notes — Q1 launch approved"</span><span class="clip-badge">OCR</span></div>
-                        <div class="clip-item"><span>#38BDF8 — Picked with Nala Eyedropper</span><span class="clip-badge">HEX</span></div>
+                        <div class="clip-item"><span data-i18n="demo.copy.item1">"Meeting notes — v1.2.0 launch approved"</span><span class="clip-badge">OCR</span></div>
+                        <div class="clip-item"><span data-i18n="demo.copy.item2">#38BDF8 — Picked with Nala Color Picker</span><span class="clip-badge">HEX</span></div>
                         <div class="clip-item"><span>https://github.com/Nurhasan12/nala</span><span class="clip-badge">URL</span></div>
                       </div>
                     </div>
@@ -257,45 +339,69 @@
             <div class="live-callout-bar">
               <div class="callout-pill" id="live-callout" role="status" aria-live="polite">
                 <span class="callout-tag" id="callout-tag">LIVE TOUR</span>
-                <span class="callout-text" id="callout-text">Hover the notch above or watch Nala's signature reactions play automatically</span>
+                <span class="callout-text" id="callout-text" data-i18n="demo.callout.initial">Hover the notch above or test Nala v1.2.0 features below</span>
               </div>
-              <button type="button" class="tour-toggle-btn" id="tour-toggle-btn">Pause Tour</button>
+              <button type="button" class="tour-toggle-btn" id="tour-toggle-btn" data-i18n="demo.tour.pause">Pause Tour</button>
             </div>
           </div>
 
           <!-- Interactive Trigger Strip -->
-          <div class="demo-triggers" aria-label="Simulate notch animations">
-            <button type="button" class="trigger-pill" data-trigger="face">😊 Blink &amp; Smile</button>
-            <button type="button" class="trigger-pill" data-trigger="happy">✨ Happy Face (^ ◡ ^)</button>
-            <button type="button" class="trigger-pill" data-trigger="screenshot">🖼 Screenshot ⌘⇧4</button>
-            <button type="button" class="trigger-pill" data-trigger="ocr">🔍 Offline OCR</button>
-            <button type="button" class="trigger-pill" data-trigger="prayer">🌙 Prayer Banner</button>
-            <button type="button" class="trigger-pill" data-trigger="copy">📋 Copy ⌘C</button>
-            <button type="button" class="trigger-pill" data-trigger="charger">⚡ Charger</button>
-            <button type="button" class="trigger-pill" data-trigger="airpods">🎧 AirPods</button>
-            <button type="button" class="trigger-pill" data-trigger="color">🎨 Pick #HEX</button>
-            <button type="button" class="trigger-pill" data-trigger="toggle">🪟 Expand Glass</button>
+          <div class="demo-triggers" aria-label="Simulate notch reactions">
+            <button type="button" class="trigger-pill" data-trigger="lyrics" data-i18n="trigger.lyrics">🎵 Closed Lyrics</button>
+            <button type="button" class="trigger-pill" data-trigger="face" data-i18n="trigger.face">😊 8 Emotions</button>
+            <button type="button" class="trigger-pill" data-trigger="screenshot" data-i18n="trigger.screenshot">🖼 Screenshot ⌘⇧4</button>
+            <button type="button" class="trigger-pill" data-trigger="rmbg" data-i18n="trigger.rmbg">✂️ Remove BG</button>
+            <button type="button" class="trigger-pill" data-trigger="ocr" data-i18n="trigger.ocr">🔍 Offline OCR</button>
+            <button type="button" class="trigger-pill" data-trigger="mirror" data-i18n="trigger.mirror">📷 Quick Mirror</button>
+            <button type="button" class="trigger-pill" data-trigger="prayer" data-i18n="trigger.prayer">🌙 Prayer Banner</button>
+            <button type="button" class="trigger-pill" data-trigger="charger" data-i18n="trigger.charger">⚡ Charger</button>
+            <button type="button" class="trigger-pill" data-trigger="airpods" data-i18n="trigger.airpods">🎧 Audio</button>
+            <button type="button" class="trigger-pill" data-trigger="toggle" data-i18n="trigger.toggle">🪟 Expand Glass</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NEW: Dedicated Signature Animations Showcase Section -->
+    <!-- Efficiency & Architecture Strip (No Over-Claimed Hard Numbers) -->
+    <section id="efficiency" class="metrics-section">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val" data-i18n="pillar.1.title">100% Native</div>
+            <div class="metric-desc" data-i18n="pillar.1.desc">Built purely with SwiftUI, AppKit, and WidgetKit — zero heavy web wrapper.</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val" data-i18n="pillar.2.title">Quiet at Idle</div>
+            <div class="metric-desc" data-i18n="pillar.2.desc">Event-driven design that sleeps when the notch is closed with no needless background work.</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val" data-i18n="pillar.3.title">Memory-Conscious</div>
+            <div class="metric-desc" data-i18n="pillar.3.desc">Heavy tools like OCR and Remove Background release memory immediately once done.</div>
+          </div>
+          <div class="metric-box reveal-on-scroll">
+            <div class="metric-val" data-i18n="pillar.4.title">Offline &amp; Private</div>
+            <div class="metric-desc" data-i18n="pillar.4.desc">No accounts, no telemetry — file tools, prayer schedules, and clipboard stay on your Mac.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Highlights & Motion Showcase -->
     <section id="animations" class="section anim-showcase-section">
       <div class="container">
         <div class="section-head-row">
           <div class="section-head-left">
-            <p class="eyebrow">SIGNATURE MOTION DESIGN</p>
-            <h2>Every reaction feels alive — without wasting battery.</h2>
-            <p class="section-lead">
-              Every animation in Nala is event-driven: it wakes for 2 seconds when something happens, then drops straight back to <strong>0.0% CPU</strong>.
+            <p class="eyebrow" data-i18n="highlights.eyebrow">WHAT'S NEW IN V1.2.0 · SIGNATURE DESIGN</p>
+            <h2 data-i18n="highlights.title">Every interaction feels alive — and gentle on battery.</h2>
+            <p class="section-lead" data-i18n="highlights.lead">
+              Designed to stay out of your way until you need it: hover directly into the physical notch to expand, and let Nala sleep quietly the moment it closes.
             </p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="showcase-motion-btn">Pause Showcase</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="showcase-motion-btn" data-i18n="highlights.pause">Pause Showcase</button>
         </div>
 
         <div class="anim-grid" id="anim-showcase-grid">
-          <!-- Card 1: Expressive Blinking Eyes + Bottom Smile -->
+          <!-- Card 1: 8 Expressive Character Emotions -->
           <article class="anim-card reveal-on-scroll">
             <div class="anim-stage stage-face" aria-hidden="true">
               <div class="mini-bezel-top"></div>
@@ -307,101 +413,76 @@
                   <path d="M 4 3 Q 18 14 32 3" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
                 </svg>
               </div>
-              <div class="stage-caption-chip">Left/Right Eyes · Bottom Smile</div>
+              <div class="stage-caption-chip" data-i18n="card1.chip">8 Expressive Emotions · Compact Wings</div>
             </div>
             <div class="anim-info">
-              <span class="anim-badge badge-indigo">Post-Close &amp; Celebration</span>
-              <h3>Playful Eyes &amp; Warm Smile</h3>
-              <p>After you close the notch, Nala occasionally peeks out on both sides of the camera, double-blinks, and smiles beneath the bezel — plus switches to happy <code>^ ◡ ^</code> eyes when you finish your daily <strong>One Thing</strong>.</p>
+              <span class="anim-badge badge-indigo" data-i18n="card1.badge">Companion Character</span>
+              <h3 data-i18n="card1.title">8 Contextual Emotions &amp; Activity Wings</h3>
+              <p data-i18n="card1.desc">Subtle reactions for Wake, Proud, Focused, Peaceful, Sleepy, Alert, Curious file-drag tracking, and Music Wink — plus compact countdown wings whenever Pomodoro, Timer, or Stopwatch is running.</p>
             </div>
           </article>
 
-          <!-- Card 2: Icon-Only Minimalist Micro-Toasts -->
+          <!-- Card 2: Spotify, Apple Music & YouTube Browser Synced Lyrics -->
           <article class="anim-card reveal-on-scroll">
-            <div class="anim-stage stage-toasts" aria-hidden="true">
-              <div class="mini-bezel-top"></div>
-              <div class="mini-pill mini-pill-toast" id="card-toast-pill">
-                <span class="mini-wing-l" id="card-toast-left">📋</span>
-                <span class="mini-cam"></span>
-                <span class="mini-wing-r" id="card-toast-right">✓</span>
+            <div class="anim-stage stage-glass" aria-hidden="true">
+              <div class="glass-aura"></div>
+              <div class="mini-glass-island">
+                <div class="mini-glass-tabs">
+                  <span class="g-pill g-active">Spotify</span>
+                  <span class="g-pill">YouTube</span>
+                  <span class="g-pill">Apple Music</span>
+                </div>
+                <div class="mini-glass-wave">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
               </div>
-              <div class="stage-caption-chip" id="card-toast-label">⌘C Copy · Icon-Only Pulse</div>
+              <div class="stage-caption-chip" data-i18n="card2.chip">Open &amp; Closed-Notch Synced Lyrics</div>
             </div>
             <div class="anim-info">
-              <span class="anim-badge badge-teal">Zero Text Clutter + Smart Banners</span>
-              <h3>Hardware Pulses &amp; Prayer Chin Alerts</h3>
-              <p>Silent wing icons for <strong>Copy (⌘C)</strong>, <strong>Screenshots</strong>, <strong>Offline OCR</strong>, <strong>Charger ⚡</strong>, <strong>AirPods 🎧</strong>, and <strong>#HEX Swatches</strong> — plus subtle chin alerts for <strong>Prayer Time</strong>, <strong>To-Do Deadlines</strong>, and <strong>App Updates</strong>.</p>
+              <span class="anim-badge badge-pink" data-i18n="card2.badge">Spotify · Apple Music · Browser YouTube</span>
+              <h3 data-i18n="card2.title">Synced Lyrics Everywhere — Even in Your Browser</h3>
+              <p data-i18n="card2.desc">Follow real-time lyrics and playback controls for Spotify, Apple Music, and YouTube / YouTube Music in Safari, Chrome, Arc, Brave, and Edge — with automatic ad detection, seek sync, and closed-notch lyric strip.</p>
             </div>
           </article>
 
-          <!-- Card 3: Instant Screenshot Flying Into File Shelf -->
+          <!-- Card 3: File Shelf Studio (v1.2.0) -->
           <article class="anim-card reveal-on-scroll">
             <div class="anim-stage stage-shot" aria-hidden="true">
               <div class="mini-bezel-top"></div>
               <div class="mini-pill mini-pill-shelf">
-                <span class="shelf-slot">📥 Shelf · OCR · PDF</span>
+                <span class="shelf-slot" data-i18n="card3.slot">Shelf · AirDrop · Remove BG · PDF</span>
                 <span class="shelf-dot-ok">✓</span>
               </div>
               <div class="flying-shot">
                 <span>🖼</span>
                 <small>⌘⇧4</small>
               </div>
-              <div class="stage-caption-chip">0.1s Capture · OCR · Compress · Merge</div>
+              <div class="stage-caption-chip" data-i18n="card3.chip">1-Click Multi-Select · Offline File Tools</div>
             </div>
             <div class="anim-info">
-              <span class="anim-badge badge-blue">Offline Vision &amp; PDFKit</span>
-              <h3>Snap → File Shelf, OCR &amp; PDF Studio</h3>
-              <p>Screenshots fly straight into the notch in ~0.1s with file sizes — ready for <strong>1-click Offline OCR</strong>, <strong>Image &amp; Vector-Preserving PDF Compression</strong> (Low/Med/High), <strong>Merge to 1 PDF</strong>, or dissolve-to-Trash.</p>
+              <span class="anim-badge badge-blue" data-i18n="card3.badge">All-in-One File Shelf</span>
+              <h3 data-i18n="card3.title">Snap, Clean, Convert &amp; Share in One Click</h3>
+              <p data-i18n="card3.desc">New screenshots land straight in the notch — ready for native Share / AirDrop, offline Background Removal (PNG), JPG/PNG conversion, 3-level image &amp; PDF compression, PDF merging, and text extraction (OCR).</p>
             </div>
           </article>
 
-          <!-- Card 4: Obsidian Liquid Glass Morph & Low Power Awareness -->
+          <!-- Card 4: Hardware Pulses, Persistent Mirror & Smart Alerts -->
           <article class="anim-card reveal-on-scroll">
-            <div class="anim-stage stage-glass" aria-hidden="true">
-              <div class="glass-aura"></div>
-              <div class="mini-glass-island">
-                <div class="mini-glass-tabs">
-                  <span class="g-pill g-active">♪ Music</span>
-                  <span class="g-pill">📥</span>
-                  <span class="g-pill">✦</span>
-                  <span class="g-pill">🔍</span>
-                </div>
-                <div class="mini-glass-wave">
-                  <i></i><i></i><i></i><i></i><i></i>
-                </div>
+            <div class="anim-stage stage-toasts" aria-hidden="true">
+              <div class="mini-bezel-top"></div>
+              <div class="mini-pill mini-pill-toast" id="card-toast-pill">
+                <span class="mini-wing-l" id="card-toast-left">🌙</span>
+                <span class="mini-cam"></span>
+                <span class="mini-wing-r" id="card-toast-right">18:08</span>
               </div>
-              <div class="stage-caption-chip">Obsidian Liquid Glass · Low Power Smart</div>
+              <div class="stage-caption-chip" id="card-toast-label">Prayer Time · Subtle Chin Banner</div>
             </div>
             <div class="anim-info">
-              <span class="anim-badge badge-pink">Apple Silicon Native</span>
-              <h3>Obsidian Liquid Glass &amp; Battery Smart</h3>
-              <p>Silky spring morph with frosted dark glass, fullscreen auto-hide, exact-timestamp lyric wakeups, and automatic <strong>Low Power Mode</strong> throttling so your Mac stays cool all day.</p>
+              <span class="anim-badge badge-teal" data-i18n="card4.badge">Calm Utilities &amp; Persistent Mirror</span>
+              <h3 data-i18n="card4.title">Quick Mirror, Smart Alerts &amp; Instant Tools</h3>
+              <p data-i18n="card4.desc">Keep Quick Camera Mirror open before meetings until you turn it off, pick screen #HEX colors, scan screen text, and receive calm icon pulses for Copy, Charger, Audio devices, Prayer Time, and To-Do deadlines.</p>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Measured Performance Strip -->
-    <section id="efficiency" class="metrics-section">
-      <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-box reveal-on-scroll">
-            <div class="metric-val">3.3 MB</div>
-            <div class="metric-desc">Apple Silicon app (3.2 MB Universal .dmg) — 60× smaller than Electron</div>
-          </div>
-          <div class="metric-box reveal-on-scroll">
-            <div class="metric-val">0.0%</div>
-            <div class="metric-desc">Idle CPU &amp; 0.0 Power Impact — event-driven with zero idle polling</div>
-          </div>
-          <div class="metric-box reveal-on-scroll">
-            <div class="metric-val">&lt; 0.5%</div>
-            <div class="metric-desc">Estimated battery usage across an 8-hour workday + Low Power smart mode</div>
-          </div>
-          <div class="metric-box reveal-on-scroll">
-            <div class="metric-val">100%</div>
-            <div class="metric-desc">Native SwiftUI, AppKit, Vision, PDFKit &amp; WidgetKit · Privacy-First Offline</div>
-          </div>
         </div>
       </div>
     </section>
@@ -410,10 +491,10 @@
     <section id="widgets" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">WIDGETKIT · OBSIDIAN LIQUID GLASS</p>
-          <h2>7 Liquid Glass Widgets &amp; Offline Utilities.</h2>
-          <p class="section-lead">
-            Redesigned with specular Obsidian Liquid Glass surfaces, crisp hairline highlights, and smart timelines that sleep until the exact moment an update matters.
+          <p class="eyebrow" data-i18n="widgets.eyebrow">WIDGETKIT · OBSIDIAN LIQUID GLASS</p>
+          <h2 data-i18n="widgets.title">7 Liquid Glass Desktop Widgets.</h2>
+          <p class="section-lead" data-i18n="widgets.lead">
+            Crafted with dark frosted Liquid Glass surfaces, crisp hairline highlights, and bilingual English &amp; Bahasa Indonesia support across every widget.
           </p>
         </div>
 
@@ -421,10 +502,10 @@
           <article class="bento-card bento-wide reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-teal" aria-hidden="true">🌙</span>
-              <span class="bento-tag">100% Offline</span>
+              <span class="bento-tag" data-i18n="w1.tag">100% Offline</span>
             </div>
-            <h3>Prayer Times (Kemenag RI &amp; Global)</h3>
-            <p>Astronomical solar calculation right on your Mac — zero API polling, Hijri date support, 30+ Indonesian &amp; global cities, plus a gentle <em>"Waktunya Sholat …"</em> banner right beneath the notch.</p>
+            <h3 data-i18n="w1.title">Prayer Times (Kemenag RI &amp; Global)</h3>
+            <p data-i18n="w1.desc">Accurate offline solar calculation right on your Mac — Hijri date support, 30+ Indonesian &amp; global cities, and a gentle prayer banner beneath the notch when prayer time arrives.</p>
             <div class="mini-prayer-bar" aria-hidden="true">
               <span>Subuh <b>04:13</b></span>
               <span>Dzuhur <b>11:53</b></span>
@@ -437,55 +518,55 @@
           <article class="bento-card reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-indigo" aria-hidden="true">⏳</span>
-              <span class="bento-tag">Ring Chronograph</span>
+              <span class="bento-tag" data-i18n="w2.tag">Ring Chronograph</span>
             </div>
-            <h3>Pomodoro, Timer &amp; Stopwatch</h3>
-            <p>Precision ring gauge with ±5m Focus/Break presets, quick countdown timer, stopwatch with laps, and a 0%-polling interactive desktop widget.</p>
+            <h3 data-i18n="w2.title">Pomodoro, Timer &amp; Stopwatch</h3>
+            <p data-i18n="w2.desc">Precision ring gauge with flexible Focus/Break presets, countdown timer, stopwatch with laps, and a synced desktop widget.</p>
           </article>
 
           <article class="bento-card reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-blue" aria-hidden="true">✓</span>
-              <span class="bento-tag">Deadlines + Heatmap</span>
+              <span class="bento-tag" data-i18n="w3.tag">Deadlines + Heatmap</span>
             </div>
-            <h3>To-Do Deadlines, One Thing &amp; Habits</h3>
-            <p>Pin your daily One Thing, set manual deadline hours with automatic H-15m notch alerts, and log habits on a 14–28 day heatmap.</p>
+            <h3 data-i18n="w3.title">To-Do Deadlines, One Thing &amp; Habits</h3>
+            <p data-i18n="w3.desc">Pin your daily One Thing, schedule deadline reminders with H-15m notch alerts, and track daily habits on a visual heatmap.</p>
           </article>
 
           <article class="bento-card reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-blue" aria-hidden="true">●</span>
-              <span class="bento-tag">Liquid Glass · 1×/day</span>
+              <span class="bento-tag" data-i18n="w4.tag">Liquid Glass</span>
             </div>
-            <h3>Countdown &amp; Year Dot-Matrix</h3>
-            <p>Track key milestones inside Obsidian Liquid Glass alongside a minimalist 52-week dot-matrix visualization of the year.</p>
+            <h3 data-i18n="w4.title">Countdown &amp; Year Dot-Matrix</h3>
+            <p data-i18n="w4.desc">Track important dates inside Obsidian Liquid Glass alongside a minimalist 52-week dot-matrix view of the year.</p>
           </article>
 
           <article class="bento-card reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-green" aria-hidden="true">🔋</span>
-              <span class="bento-tag">Ring Gauges</span>
+              <span class="bento-tag" data-i18n="w5.tag">System Gauges</span>
             </div>
-            <h3>Battery, Disk, RAM &amp; Uptime</h3>
-            <p>Liquid Glass circular gauges updated periodically with a one-tap interactive refresh button whenever you want live stats.</p>
+            <h3 data-i18n="w5.title">Battery, Disk, RAM &amp; Uptime</h3>
+            <p data-i18n="w5.desc">Clean circular gauges updated at your chosen interval, with a one-tap refresh button whenever you want a live snapshot.</p>
           </article>
 
           <article class="bento-card reveal-on-scroll">
             <div class="bento-top">
               <span class="bento-icon tint-orange" aria-hidden="true">“”</span>
-              <span class="bento-tag">Customizable</span>
+              <span class="bento-tag" data-i18n="w6.tag">Customizable</span>
             </div>
-            <h3>Daily Quotes &amp; Mini Calendar</h3>
-            <p>Curated &amp; custom quotes with one-click shuffle, plus a crisp Gregorian &amp; Hijri monthly calendar with countdown markers.</p>
+            <h3 data-i18n="w6.title">Daily Quotes &amp; Mini Calendar</h3>
+            <p data-i18n="w6.desc">Curated and personal quotes with instant shuffle, plus a crisp Gregorian &amp; Hijri monthly calendar with milestone markers.</p>
           </article>
 
-          <article class="bento-card bento-wide reveal-on-scroll">
+          <article class="bento-card bento-wide reveal-on-scroll" id="privacy">
             <div class="bento-top">
-              <span class="bento-icon tint-pink" aria-hidden="true">🔍</span>
-              <span class="bento-tag">100% Native · Offline</span>
+              <span class="bento-icon tint-pink" aria-hidden="true">🔒</span>
+              <span class="bento-tag" data-i18n="w7.tag">Privacy-First · Offline</span>
             </div>
-            <h3>Offline Vision OCR, PDF Compress &amp; Merge, Mirror, #HEX &amp; Auto-Updates</h3>
-            <p>Extract text from any screen area or image via Apple <code>Vision</code>, compress images &amp; PDFs across 3 quality presets while keeping vector text sharp, merge files into 1 PDF, check Quick Mirror before calls, pick <code>#HEX</code> colors, and get notified automatically when a new GitHub release drops.</p>
+            <h3 data-i18n="w7.title">Private by Design — Zero Accounts, Zero Telemetry</h3>
+            <p data-i18n="w7.desc">OCR text extraction, background removal, image/PDF compression, and prayer calculations run completely offline on your Mac. Clipboard history stays in temporary memory only and automatically skips sensitive entries from password managers.</p>
           </article>
         </div>
       </div>
@@ -498,9 +579,9 @@
           <div class="download-main">
             <img src="nala-icon.png" alt="Nala app icon" width="76" height="76" class="download-icon">
             <div>
-              <p class="eyebrow">FREE FOR MACOS · APPLE SILICON &amp; INTEL</p>
-              <h2>Download Nala for macOS</h2>
-              <p class="download-meta" id="download-meta-line">Latest Release · Universal Binary (Apple Silicon M1–M4 &amp; Intel) · macOS 14.0 Sonoma or newer</p>
+              <p class="eyebrow" data-i18n="dl.eyebrow">FREE FOR MACOS · APPLE SILICON &amp; INTEL</p>
+              <h2 data-i18n="dl.title">Download Nala v1.2.0</h2>
+              <p class="download-meta" id="download-meta-line" data-i18n="dl.meta">Universal Binary (Apple Silicon &amp; Intel) · macOS 14.0 Sonoma or newer · English &amp; Bahasa Indonesia</p>
             </div>
           </div>
 
@@ -511,17 +592,17 @@
               id="dmg-download-link"
               rel="noopener noreferrer"
             >
-              <span>Download Nala-macOS.dmg</span>
+              <span data-i18n="dl.dmg">Download Nala-macOS.dmg</span>
             </a>
             <a href="https://github.com/Nurhasan12/nala/releases" class="btn btn-secondary btn-lg" id="all-releases-link" rel="noopener noreferrer">
-              <span>All Releases &amp; Checksums</span>
+              <span data-i18n="dl.all">All Releases &amp; Checksums</span>
             </a>
           </div>
 
           <div class="quick-install-box">
             <div class="quick-install-head">
-              <span class="quick-install-badge">Fastest · Auto Gatekeeper Fix</span>
-              <p>Open <strong>Terminal</strong> (<code>⌘ Space</code> → type <code>Terminal</code>), paste once &amp; press Enter — downloads latest Nala, installs to Applications, registers widgets, and launches automatically:</p>
+              <span class="quick-install-badge" data-i18n="dl.fastBadge">Recommended · Verified SHA256 Installer</span>
+              <p data-i18n-html="dl.fastDesc">Open <strong>Terminal</strong> (<code>⌘ Space</code> → type <code>Terminal</code>), paste once &amp; press Enter — downloads the latest Nala release, verifies SHA256, installs to Applications, registers all 7 widgets, and launches automatically:</p>
             </div>
             <div class="code-box">
               <pre tabindex="0"><code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/Nurhasan12/nala/main/scripts/install.sh | bash</code></pre>
@@ -533,8 +614,8 @@
                   commandfor="install-cmd"
                   aria-label="Copy 1-line Terminal install command"
                 >
-                  <span class="copy-icon-idle" aria-hidden="true">Copy</span>
-                  <span class="copy-icon-done" aria-hidden="true">Copied</span>
+                  <span class="copy-icon-idle" aria-hidden="true" data-i18n="dl.copy">Copy</span>
+                  <span class="copy-icon-done" aria-hidden="true" data-i18n="dl.copied">Copied</span>
                 </button>
                 <span class="tip" role="status"></span>
               </span>
@@ -542,15 +623,15 @@
           </div>
 
           <div class="install-steps">
-            <p class="install-steps-label">Or install manually from <code>.dmg</code></p>
+            <p class="install-steps-label" data-i18n-html="dl.manualLabel">Or install manually from <code>.dmg</code></p>
             <div class="install-step">
               <span class="step-num">1</span>
-              <p>Open <code>Nala-macOS.dmg</code> and drag <strong>Nala.app</strong> into your <strong>Applications</strong> folder.</p>
+              <p data-i18n-html="dl.step1">Open <code>Nala-macOS.dmg</code> and drag <strong>Nala.app</strong> into your <strong>Applications</strong> folder.</p>
             </div>
             <div class="install-step">
               <span class="step-num">2</span>
               <div class="step-code-wrap">
-                <p>Because Nala is distributed free without paid Apple notarization, run this once in Terminal if macOS warns on first launch:</p>
+                <p data-i18n="dl.step2">Because Nala is distributed free without paid Apple notarization, run this once in Terminal if macOS warns on first launch:</p>
                 <div class="code-box">
                   <pre tabindex="0"><code id="gatekeeper-cmd">xattr -cr /Applications/Nala.app</code></pre>
                   <span class="copy">
@@ -561,8 +642,8 @@
                       commandfor="gatekeeper-cmd"
                       aria-label="Copy Gatekeeper Terminal command"
                     >
-                      <span class="copy-icon-idle" aria-hidden="true">Copy</span>
-                      <span class="copy-icon-done" aria-hidden="true">Copied</span>
+                      <span class="copy-icon-idle" aria-hidden="true" data-i18n="dl.copy">Copy</span>
+                      <span class="copy-icon-done" aria-hidden="true" data-i18n="dl.copied">Copied</span>
                     </button>
                     <span class="tip" role="status"></span>
                   </span>
@@ -571,7 +652,7 @@
             </div>
             <div class="install-step">
               <span class="step-num">3</span>
-              <p>Launch <strong>Nala</strong> — enjoy the welcome intro, hover your top notch, and right-click Desktop → <em>Edit Widgets...</em> → search <strong>Nala</strong>.</p>
+              <p data-i18n-html="dl.step3">Launch <strong>Nala</strong> — hover your top notch to expand, and right-click Desktop → <em>Edit Widgets...</em> → search <strong>Nala</strong>.</p>
             </div>
           </div>
         </div>
@@ -583,13 +664,14 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="nala-icon.png" alt="" width="22" height="22">
-        <span>Nala — Built natively for macOS</span>
+        <span data-i18n="footer.brand">Nala — Built natively for macOS</span>
       </div>
       <div class="footer-links">
-        <a href="#notch">Live Demo</a>
-        <a href="#animations">Animations</a>
-        <a href="#widgets">Widgets</a>
-        <a href="#download">Download</a>
+        <a href="#notch" data-i18n="nav.demo">Live Demo</a>
+        <a href="#animations" data-i18n="nav.highlights">Highlights</a>
+        <a href="#widgets" data-i18n="nav.widgets">7 Widgets</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
         <a href="https://github.com/Nurhasan12/nala/releases" id="footer-github-link" rel="noopener noreferrer">GitHub Releases</a>
       </div>
     </div>

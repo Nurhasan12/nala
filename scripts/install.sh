@@ -152,6 +152,10 @@ else
   warn "/Applications tidak bisa ditulis tanpa izin admin, memasang ke ${INSTALL_DIR}..."
 fi
 DEST_APP="${INSTALL_DIR}/${APP_NAME}"
+IS_UPDATE=0
+if [[ -d "${DEST_APP}" ]]; then
+  IS_UPDATE=1
+fi
 
 if pgrep -x "${PROCESS_NAME}" >/dev/null 2>&1; then
   info "Menutup Nala yang sedang berjalan untuk pembaruan..."
@@ -169,6 +173,13 @@ MOUNTED=0
 
 info "Membersihkan atribut karantina & mendaftarkan widget..."
 xattr -cr "${DEST_APP}" >/dev/null 2>&1 || true
+
+# Ad-hoc signed updates produce a new cdhash; clear stale Screen Recording entry for Nala
+# so macOS prompts cleanly once instead of getting stuck with an old ON toggle.
+if [[ "${IS_UPDATE}" -eq 1 ]] && command -v tccutil >/dev/null 2>&1; then
+  info "Menyegarkan izin Perekaman Layar untuk versi baru Nala..."
+  tccutil reset ScreenCapture com.nala.app >/dev/null 2>&1 || true
+fi
 
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 if [[ -x "${LSREGISTER}" ]]; then

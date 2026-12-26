@@ -36,7 +36,7 @@ Banyak aplikasi produktivitas macOS berjalan berat di background atau memaksa ka
 
 - **Native & Ultra-Ringan** — Tanpa framework web berat, animasi mulus, dan ukuran aplikasi tetap ringkas.
 - **Hemat Memori & Ramah Baterai** — Arsitektur berbasis event yang tidur saat poni tertutup, serta langsung melepas memori pemrosesan alat berat setelah selesai dipakai.
-- **Privasi Utama & Offline-First** — OCR teks, hapus background, konversi/kompres file, jadwal sholat, dan riwayat clipboard diproses sepenuhnya secara lokal di Mac tanpa akun atau telemetri.
+- **Privasi Utama & Offline-First** — OCR teks, hapus background, konversi/kompres file, jadwal sholat, dan riwayat clipboard diproses sepenuhnya secara lokal di Mac tanpa akun atau pengumpulan data pribadi.
 - **Dukungan Multi-Bahasa** — Tersedia dalam **Bahasa Indonesia**, **English**, atau otomatis mengikuti bahasa sistem macOS.
 
 ---
@@ -105,7 +105,7 @@ shasum -a 256 -c Nala-macOS.dmg.sha256
 ---
 
 ## Privasi & Keamanan
-- Tidak ada telemetri, pelacakan iklan, atau akun wajib.
+- Tanpa akun wajib, tanpa pelacakan iklan, dan tanpa pengumpulan data pribadi (statistik penggunaan anonim bersifat opsional dan dapat dimatikan kapan saja di Pengaturan).
 - Seluruh pemrosesan OCR, penghapusan background, kompresi/konversi file, dan jadwal sholat berjalan **100% offline** di perangkat kamu.
 - Riwayat clipboard hanya disimpan di memori sementara (tidak ditulis ke disk) dan otomatis mengabaikan data sensitif dari password manager.
 

@@ -16,9 +16,10 @@ shasum -a 256 -c Nala-macOS.dmg.sha256
 
 ## Privacy & Permissions Overview
 
-- **Zero analytics & zero telemetry:** Nala does not track usage, collect IP addresses, or phone home.
+- **Privacy-first anonymous analytics (optional):** Nala sends minimal, anonymous daily-active and feature-usage counts via **TelemetryDeck** using a locally generated random UUID hashed with SHA-256. No IP addresses, names, emails, hardware IDs, clipboard content, scratchpad notes, to-dos, or files are ever collected. You can turn this off anytime in **Settings → Overview → Privacy & Analytics**.
 - **Network calls (HTTPS only):**
   - `api.github.com` — optional update check (at most once per 24 hours).
+  - `nom.telemetrydeck.com` — optional anonymous usage signals (opt-out in Settings, 0% idle CPU / no polling).
   - `lrclib.net` — only when Synced Lyrics are enabled for Spotify / Apple Music, sending track title, artist, album, and duration.
 - **Clipboard History:** Stored strictly in RAM (never written to disk) and automatically ignores concealed/transient password manager items (1Password, Bitwarden, iCloud Keychain, etc.).
 - **Camera (Quick Mirror):** Stays completely off until opened manually and stops automatically on close or after 45 seconds.
